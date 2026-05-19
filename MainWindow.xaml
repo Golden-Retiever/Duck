@@ -1,0 +1,97 @@
+﻿<Window x:Class="小作坊.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:小作坊"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
+        Title="生产监控平台" Height="750" Width="1200">
+    <!--WindowChrome:控制Window样式-->
+    <WindowChrome.WindowChrome>
+        <!--GlassFrameThickness:玻璃边框效果-->
+        <WindowChrome GlassFrameThickness="0"></WindowChrome>
+    </WindowChrome.WindowChrome>
+    <Grid>
+        <!--背景颜色渐变-->
+        <Grid.Background>
+            <!--径向渐变画刷-->
+            <RadialGradientBrush>
+                <GradientStop Color="#ff285173" Offset="0"></GradientStop>
+                <GradientStop Color="#ff244967" Offset="0.5"></GradientStop>
+                <GradientStop Color="#ff14273a" Offset="1"></GradientStop>
+            </RadialGradientBrush>
+        </Grid.Background>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="20"></RowDefinition>
+        </Grid.RowDefinitions>
+        <!--第一行 头部-->
+        <Border Grid.Row="0" BorderThickness="0 0 0 1" BorderBrush="#5518aabd">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="60"></ColumnDefinition>
+                    <ColumnDefinition Width="auto"></ColumnDefinition>
+                    <ColumnDefinition></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <!-- 一列-->
+                <Border Grid.Column="0" WindowChrome.IsHitTestVisibleInChrome="True" Style="{StaticResource ImageBorder}">
+                    <Image Source="/Resource/Images/MainWindow/头部0.png" Stretch="Fill"/>
+                </Border>
+                <!-- 二列-->
+                <StackPanel Grid.Column="1" Orientation="Vertical">
+                    <TextBlock Text="生产监控平台" Foreground="white" FontSize="16"></TextBlock>
+                    <TextBlock Text="我们要像曼波斯坦一样思考" Foreground="white" FontSize="12"></TextBlock>
+                </StackPanel>
+                <!-- 三列-->
+                <!--第一行-->
+                <Grid Grid.Column="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition Height="15"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" Background="Transparent" WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Button Style="{StaticResource OperateButtonStyle}" Content="yi" Click="MIN_Click"></Button>
+                        <Button Style="{StaticResource OperateButtonStyle}" Content="er" Click="MAX_Click"></Button>
+                        <Button Style="{StaticResource OperateButtonStyle}" Content="san" Background="DarkRed" Click="Close_Click"></Button>
+                    </StackPanel>
+
+                    <!--第二行-->
+                    <Border Grid.Row="1" BorderThickness="0 1 0 0" BorderBrush="#5518aabd">
+                        <Border.Background>
+                            <VisualBrush TileMode="FlipX" Viewport="0 0 7 7" ViewportUnits="Absolute">
+                                <VisualBrush.Visual>
+                                    <Line X1="0" Y1="10" X2="10" Y2="0" Stroke="gray" StrokeThickness="1"></Line>
+                                </VisualBrush.Visual>
+                            </VisualBrush>
+                        </Border.Background>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Border>
+        <!--第二行 内容-->
+        <ContentControl Grid.Row="1" Content="{Binding MonitorUC}"></ContentControl>
+        <!--第三行 尾部-->
+        <Border Grid.Row="2" BorderThickness="0 1 0 0" BorderBrush="#5518aabd">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition></ColumnDefinition>
+                    <ColumnDefinition Width="auto"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <!--第一列-->
+                <Border Grid.Column="0" BorderThickness="0 1 0 0" BorderBrush="#5518aabd">
+                    <Border.Background>
+                        <VisualBrush TileMode="FlipX" Viewport="0 0 7 7" ViewportUnits="Absolute">
+                            <VisualBrush.Visual>
+                                <Line X1="0" Y1="10" X2="10" Y2="0" Stroke="gray" StrokeThickness="1"></Line>
+                            </VisualBrush.Visual>
+                        </VisualBrush>
+                    </Border.Background>
+                </Border>
+                <!--第二列 用户空间嵌入主界面-->
+                <TextBlock Grid.Column="1" Text="XX教育集团 版权所有" Foreground="white" FontSize="15" FontWeight="bold"></TextBlock>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
